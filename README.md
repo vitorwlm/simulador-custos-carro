@@ -12,6 +12,9 @@ Simulador que compara o que gastas por ano com o teu carro e com um carro novo, 
 - Mostra o tempo até a troca se pagar num mostrador, com a conclusão: compensa, compensa mas demora, ou não compensa.
 - Inclui os apoios à compra de carros elétricos em Portugal (Fundo Ambiental e o apoio anunciado para famílias com tarifa social).
 - Calcula a prestação, os juros e o gasto por mês se pagares a crédito.
+- Diz até que preço, ou a partir de quantos km por ano, a troca se paga no prazo que escolheres.
+- Compara o custo total dos dois carros nesse prazo, com a desvalorização.
+- Estima o consumo real e o IUC do carro escolhido.
 - Gráfico interativo do custo acumulado ao longo dos anos.
 - Conta a eletricidade dos híbridos plug-in e o preço de carregar em casa e fora.
 - O resultado atualiza enquanto escreves.
@@ -44,6 +47,18 @@ Para ver o que mudava sem gravar:
 npm run limpar-carros -- --ver
 ```
 
+### Estimativas
+
+- **Consumo real:** soma ao consumo oficial a diferença média medida na estrada. No teste WLTP são 21% na gasolina e 17% no gasóleo ([Comissão Europeia](https://climate.ec.europa.eu/news-other-reads/news/publication-real-world-co2-emissions-and-fuel-consumption-cars-and-vans-collected-2022-2024-07-26_en), carros de 2022). No teste NEDC são 27% a 40%, conforme o ano ([ICCT](https://theicct.org/publication/from-laboratory-to-road-a-2018-update/)).
+- **IUC:** tabelas da categoria B de 2026, em `scripts/iuc.js`. O CO2 é calculado pelo consumo, por isso o valor pode falhar perto do limite de um escalão. É preciso confirmar as tabelas todos os anos no Portal das Finanças.
+- **Desvalorização:** 8% por ano no carro atual e 15% no novo são só valores de partida.
+
+### Testes
+
+```bash
+npm test
+```
+
 ## Estrutura
 
 ```
@@ -53,7 +68,10 @@ scripts/            JavaScript em módulos
   main.js           arranque
   idiomas.js        traduções PT / EN
   formatar.js       números e euros
-  calculo.js        custos, crédito e apoios
+  calculo.js        lê os campos, custos por ano e notas
+  contas.js         crédito, apoios, preço máximo, km e desvalorização
+  iuc.js            tabelas do IUC
+  consumo-real.js   estimativa do consumo na estrada
   resultado.js      conclusão, mostrador e tabelas
   grafico.js        gráfico (Chart.js)
   carros.js         listas e unidades da escolha do carro
@@ -64,6 +82,7 @@ dados/carros/       um ficheiro por marca com os dados da EEA
 ferramentas/        limpeza dos dados dos carros (regras e programa)
 fontes/             letra Archivo
 imagens/            ícone e imagem de partilha
+testes/             testes das contas
 server.js           servidor para correr no computador
 ```
 

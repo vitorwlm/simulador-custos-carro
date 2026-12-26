@@ -6,6 +6,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
+    "test": "node --test testes/*.test.js",
     "limpar-carros": "node ferramentas/limpar-carros.js"
   },
   "engines": {

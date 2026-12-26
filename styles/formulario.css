@@ -32,6 +32,11 @@
   grid-column: 1 / -1;
 }
 
+.km__anos {
+  font-size: 0.95rem;
+  color: var(--texto);
+}
+
 /* Slider */
 input[type="range"] {
   width: 100%;
@@ -298,6 +303,14 @@ select:focus,
 .botao:focus-visible {
   outline: 2px solid var(--texto);
   outline-offset: 2px;
+}
+
+.botao--real {
+  margin-top: 10px;
+}
+
+.desvalorizacao {
+  margin-top: 12px;
 }
 
 .acoes__link {

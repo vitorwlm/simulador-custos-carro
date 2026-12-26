@@ -142,6 +142,42 @@ const INGLES = {
   "Passa o rato (ou o dedo) pelo gráfico para ver cada ano. Carrega na legenda para esconder uma linha.":
     "Hover (or tap) the chart to see each year. Click the legend to hide a line.",
 
+  // Prazo, consumo real, IUC e desvalorização
+  "Quantos anos queres ficar com o carro?": "How many years will you keep the car?",
+  "Desvalorização por ano": "Depreciation per year",
+  "Estimativa: a desvalorização muda muito com a marca e o modelo. Vê o preço de carros iguais, mais velhos, em sites de usados.":
+    "Estimate: depreciation varies a lot by make and model. Check the price of older cars of the same model on used car sites.",
+  "Usar estimativa real: {n} L/100 km": "Use real-world estimate: {n} L/100 km",
+  "Voltar ao consumo oficial: {n} L/100 km": "Back to official consumption: {n} L/100 km",
+  "No inverno e em autoestrada gasta mais.": "It uses more in winter and on motorways.",
+  "IUC estimado: {v} (tabelas de {n}). O CO2 é calculado pelo consumo; confirma o valor do teu carro no Portal das Finanças.":
+    "Estimated IUC road tax: {v} ({n} rates). CO2 is worked out from consumption; check your car's amount on the Portal das Finanças.",
+  "Para a troca se pagar em {n} anos": "For the switch to pay off in {n} years",
+  "Para a troca se pagar em 1 ano": "For the switch to pay off in 1 year",
+  "Preço máximo": "Highest price",
+  "com os km que fazes": "at the km you drive",
+  "com estes custos por ano, nenhum preço chega": "with these yearly costs, no price is low enough",
+  "Mínimo de km por ano": "Minimum km per year",
+  "com o preço que indicaste": "at the price you entered",
+  "fazer mais km não ajuda: o carro novo não gasta menos por km": "driving more doesn't help: the new car isn't cheaper per km",
+  "Já se paga nesse prazo. Estes valores são a margem que tens.":
+    "It already pays off in that time. These values are your margin.",
+  "Custo total em {n} anos": "Total cost over {n} years",
+  "Custo total em 1 ano": "Total cost over 1 year",
+  "Custos de uso": "Running costs",
+  "Desvalorização": "Depreciation",
+  "Juros pagos": "Interest paid",
+  "Total": "Total",
+  "Trocar sai {v} mais barato do que ficar com o carro atual.":
+    "Switching works out {v} cheaper than keeping your current car.",
+  "Trocar sai {v} mais caro do que ficar com o carro atual.":
+    "Switching works out {v} more expensive than keeping your current car.",
+  "Trocar ou ficar com o carro atual custa o mesmo.": "Switching or keeping your current car costs the same.",
+  "Aqui conta o valor que os carros ainda têm no fim. O tempo até a troca se pagar, em cima, não conta com a venda do carro novo.":
+    "This counts what the cars are still worth at the end. The payback time above doesn't assume you sell the new car.",
+  "Na estrada, os plug-in gastam em média 3,5 vezes o consumo oficial, porque são pouco carregados.":
+    "On the road, plug-ins use on average 3.5 times the official fuel consumption, because they are rarely charged.",
+
   // Fim da página
   "Os valores de partida são estimativas. Ajusta-os à tua realidade.":
     "The starting values are estimates. Adjust them to your situation.",

@@ -165,6 +165,21 @@
   border-radius: var(--raio-campo);
 }
 
+.limites__titulo {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.limites .credito__item strong {
+  white-space: nowrap;
+}
+
+.resultado .dica strong {
+  color: var(--texto);
+}
+
 .credito__item span {
   display: block;
   font-size: 0.85rem;
