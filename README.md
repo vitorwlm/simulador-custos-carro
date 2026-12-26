@@ -1,25 +1,36 @@
 # Compensa trocar de carro?
 
-Simulador que compara o que gastas por ano com o teu carro e com um carro novo, e mostra em quantos anos a troca se paga.
+Compara o que gastas com o teu carro e com um carro novo, e mostra em quantos anos a troca se paga. Feito para Portugal, em português e inglês.
 
-**Ver online:** https://vitorwlm.github.io/simulador-custos-carro/
+### [Abrir o simulador](https://vitorwlm.github.io/simulador-custos-carro/)
 
-![Mostrador com o tempo até a troca se pagar](imagens/partilha.png)
+[![O simulador com um Golf a gasóleo de 2015 e um carro elétrico: a troca paga-se em 8,4 anos](imagens/simulador.png)](https://vitorwlm.github.io/simulador-custos-carro/)
+
+*Exemplo com valores ilustrativos.*
+
+[English](#english)
 
 ## O que faz
 
-- Compara combustível ou eletricidade, seguro, IUC, manutenção e inspeção dos dois carros.
-- Mostra o tempo até a troca se pagar num mostrador, com a conclusão: compensa, compensa mas demora, ou não compensa.
-- Inclui os apoios à compra de carros elétricos em Portugal (Fundo Ambiental e o apoio anunciado para famílias com tarifa social).
-- Calcula a prestação, os juros e o gasto por mês se pagares a crédito.
-- Diz até que preço, ou a partir de quantos km por ano, a troca se paga no prazo que escolheres.
+**Responde à pergunta**
+- Diz se a troca compensa, demora ou não compensa, e em quantos anos se paga.
+- Mostra o preço máximo do carro novo e o mínimo de km por ano para a troca se pagar no prazo que escolheres.
 - Compara o custo total dos dois carros nesse prazo, com a desvalorização.
-- Estima o consumo real e o IUC do carro escolhido.
-- Gráfico interativo do custo acumulado ao longo dos anos.
-- Conta a eletricidade dos híbridos plug-in e o preço de carregar em casa e fora.
-- O resultado atualiza enquanto escreves.
-- Guarda os valores no browser e cria um link para partilhar a simulação.
-- Português e inglês.
+
+**Conta com as despesas**
+- Combustível ou eletricidade, seguro, IUC, manutenção e inspeção.
+- Carregar em casa ou fora, também nos híbridos plug-in.
+- Crédito: prestação, juros e gasto por mês.
+- Apoios à compra de elétricos em Portugal (Fundo Ambiental e o apoio anunciado para famílias com tarifa social).
+
+**Poupa-te trabalho**
+- Escolhes o carro entre quase 900 modelos de 68 marcas, de 2011 a 2025, e o consumo oficial e o IUC estimado são preenchidos.
+- Um botão troca o consumo oficial por uma estimativa do real.
+- O resultado atualiza enquanto escreves, fica guardado no browser e pode ser partilhado com um link.
+
+![Gráfico do custo acumulado dos dois carros, com o ponto em que a troca se paga](imagens/grafico.png)
+
+Sem conta, sem cookies e sem pedidos a outros sites.
 
 ## Correr no teu computador
 
@@ -81,7 +92,7 @@ scripts/            JavaScript em módulos
 dados/carros/       um ficheiro por marca com os dados da EEA
 ferramentas/        limpeza dos dados dos carros (regras e programa)
 fontes/             letra Archivo
-imagens/            ícone e imagem de partilha
+imagens/            ícone, imagem de partilha e imagens deste README
 testes/             testes das contas
 server.js           servidor para correr no computador
 ```
@@ -107,4 +118,14 @@ server.js           servidor para correr no computador
 
 ---
 
-**English:** A simulator that compares the yearly running costs of your current car with a new one and shows how many years the switch takes to pay off, including Portuguese EV purchase support and loan payments. © 2026 vitorwlm, all rights reserved.
+## English
+
+**Is it worth switching cars?** Compare what you spend on your current car with a new one, and see how many years the switch takes to pay off. Built for Portugal. [Open the simulator](https://vitorwlm.github.io/simulador-custos-carro/) and choose EN at the top.
+
+- Payback time, plus the highest price and minimum yearly km for the switch to pay off in the time you choose.
+- Total cost of both cars over that time, including depreciation.
+- Fuel or electricity, home and public charging, insurance, road tax (IUC), maintenance, inspection, loan payments and Portuguese EV purchase support.
+- Nearly 900 models from 68 makes (2011 to 2025) with official EU consumption, and a real-world estimate for petrol, diesel and non-plug-in hybrid cars.
+- No account, no cookies and no requests to other sites.
+
+Values are estimates for guidance only and are not financial advice. © 2026 vitorwlm, all rights reserved.
