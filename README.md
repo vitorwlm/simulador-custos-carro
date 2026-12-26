@@ -30,7 +30,19 @@ Abre http://localhost:3000.
 
 ### De onde vêm os carros
 
-Dados oficiais da [Agência Europeia do Ambiente (EEA)](https://www.eea.europa.eu/en/datahub/datahubitem-view/fa8b1229-3db6-495d-b18e-9c9b3267c02b) sobre os carros novos registados na UE (2010 a 2025). Escolhes marca, modelo, ano e versão (cilindrada e potência), e o consumo oficial é preenchido. Os dados estão guardados no projeto, em `dados/carros/`.
+Dados oficiais da [Agência Europeia do Ambiente (EEA)](https://www.eea.europa.eu/en/datahub/datahubitem-view/fa8b1229-3db6-495d-b18e-9c9b3267c02b) sobre os carros novos registados na UE (2011 a 2025). Escolhes marca, modelo, ano e versão (cilindrada e potência), e o consumo oficial é preenchido. Os dados estão guardados no projeto, em `dados/carros/`.
+
+Os nomes vêm dos registos de cada país e por isso foram limpos: o mesmo modelo tinha várias grafias, alguns carros estavam na marca errada e havia versões repetidas. Para corrigir um nome ou retirar um valor errado, muda `ferramentas/regras-carros.js` e corre:
+
+```bash
+npm run limpar-carros
+```
+
+Para ver o que mudava sem gravar:
+
+```bash
+npm run limpar-carros -- --ver
+```
 
 ## Estrutura
 
@@ -49,6 +61,7 @@ scripts/            JavaScript em módulos
   carros-publico.js marca, modelo, ano e versão (dados da EEA)
   vendor/           Chart.js
 dados/carros/       um ficheiro por marca com os dados da EEA
+ferramentas/        limpeza dos dados dos carros (regras e programa)
 fontes/             letra Archivo
 imagens/            ícone e imagem de partilha
 server.js           servidor para correr no computador
@@ -67,7 +80,7 @@ server.js           servidor para correr no computador
 |---|---|---|
 | Letra [Archivo](https://github.com/Omnibus-Type/Archivo) | The Archivo Project Authors | SIL Open Font License 1.1 ([fontes/OFL.txt](fontes/OFL.txt)) |
 | [Chart.js](https://www.chartjs.org) 4.4.7 | Chart.js Contributors | MIT ([scripts/vendor/LICENSE-chart.js.md](scripts/vendor/LICENSE-chart.js.md)) |
-| Dados de veículos | [Agência Europeia do Ambiente (EEA)](https://www.eea.europa.eu/en/datahub/datahubitem-view/fa8b1229-3db6-495d-b18e-9c9b3267c02b), monitorização das emissões de CO2 dos carros novos (Regulamento (UE) 2019/631), 2010 a 2025 | CC BY 4.0. Agrupado por marca, modelo, ano e versão, com o consumo médio oficial |
+| Dados de veículos | [Agência Europeia do Ambiente (EEA)](https://www.eea.europa.eu/en/datahub/datahubitem-view/fa8b1229-3db6-495d-b18e-9c9b3267c02b), monitorização das emissões de CO2 dos carros novos (Regulamento (UE) 2019/631), 2011 a 2025 | CC BY 4.0. Agrupado por marca, modelo, ano e versão, com o consumo médio oficial. Alterações: nomes corrigidos e agrupados, híbridos sem ficha identificados, versões repetidas ou erradas retiradas |
 
 ## Direitos de autor
 

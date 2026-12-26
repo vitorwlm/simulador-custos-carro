@@ -29,8 +29,8 @@ const INGLES = {
     "Official EU fuel consumption ({teste} test) for {carro}, with the battery charged often. The electricity is an estimate. Adjust both to your use.",
   "Escolhe a versão": "Choose the version",
   "Escolhe o ano primeiro": "Choose the year first",
-  "Dados dos veículos: Agência Europeia do Ambiente (EEA), monitorização das emissões de CO2 dos carros novos registados na UE, 2010 a 2025, licença CC BY 4.0. O consumo é a média oficial dos carros registados de cada versão. As marcas pertencem aos seus donos; este site não tem ligação a nenhuma marca.":
-    "Vehicle data: European Environment Agency (EEA), monitoring of CO2 emissions from new cars registered in the EU, 2010 to 2025, CC BY 4.0 licence. Consumption is the official average of the registered cars of each version. Brands belong to their owners; this site has no link to any brand.",
+  "Dados dos veículos: Agência Europeia do Ambiente (EEA), monitorização das emissões de CO2 dos carros novos registados na UE, 2011 a 2025, licença CC BY 4.0. O consumo é a média oficial dos carros registados de cada versão. Os nomes foram corrigidos e agrupados, e as versões repetidas ou erradas foram retiradas. As marcas pertencem aos seus donos; este site não tem ligação a nenhuma marca.":
+    "Vehicle data: European Environment Agency (EEA), monitoring of CO2 emissions from new cars registered in the EU, 2011 to 2025, CC BY 4.0 licence. Consumption is the official average of the registered cars of each version. Names were corrected and grouped, and duplicate or wrong versions were removed. Brands belong to their owners; this site has no link to any brand.",
   "Marca": "Make",
   "Ano": "Year",
   "Combustível": "Fuel",
