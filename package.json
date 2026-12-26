@@ -1,8 +1,8 @@
 {
-  "name": "simulador_custos_carro",
+  "name": "compensa-trocar-de-carro",
   "version": "1.0.0",
   "private": true,
-  "description": "Simulador que compara os custos anuais do teu carro com um carro novo e mostra em quantos anos a troca se paga.",
+  "description": "Compensa trocar de carro? Simulador que compara os custos do teu carro com os de um carro novo e mostra em quantos anos a troca se paga.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

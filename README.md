@@ -1,6 +1,6 @@
 # Compensa trocar de carro?
 
-Compara o que gastas com o teu carro e com um carro novo, e mostra em quantos anos a troca se paga. Feito para Portugal, em português e inglês.
+Simulador gratuito que compara o que gastas com o teu carro e com um carro novo, e mostra em quantos anos a troca se paga. Feito para Portugal, em português e inglês.
 
 ### [Abrir o simulador](https://vitorwlm.github.io/simulador-custos-carro/)
 
@@ -9,6 +9,18 @@ Compara o que gastas com o teu carro e com um carro novo, e mostra em quantos an
 *Exemplo com valores ilustrativos.*
 
 [English](#english)
+
+## Em que consiste
+
+Um carro novo pode gastar menos por ano, mas custa dinheiro a comprar. Este projeto junta as duas coisas e responde a uma pergunta: **ao fim de quanto tempo a poupança paga a troca?**
+
+1. **Dizes o que tens:** os km que fazes por ano, o teu carro, as despesas e por quanto o consegues vender.
+2. **Dizes o que queres:** o carro novo, o preço, o apoio do Estado e se pagas a pronto ou a crédito.
+3. **Vês a resposta:** o simulador soma os custos por ano de cada carro e divide o dinheiro que falta pela poupança de cada ano.
+
+No exemplo da imagem, a troca custa 16 000 € (carro novo de 25 000 € menos 9000 € da venda do atual) e poupa cerca de 1900 € por ano. Paga-se em 8,4 anos.
+
+Serve para quem está a pensar trocar de carro e quer fazer as contas antes de decidir. Os valores de partida são estimativas e podem ser todos alterados.
 
 ## O que faz
 
@@ -120,7 +132,7 @@ server.js           servidor para correr no computador
 
 ## English
 
-**Is it worth switching cars?** Compare what you spend on your current car with a new one, and see how many years the switch takes to pay off. Built for Portugal. [Open the simulator](https://vitorwlm.github.io/simulador-custos-carro/) and choose EN at the top.
+**Is it worth switching cars?** A new car may cost less to run, but you have to buy it first. This free simulator adds up the yearly costs of your current car and a new one, then works out how many years of savings it takes to pay for the switch. Built for Portugal. [Open the simulator](https://vitorwlm.github.io/simulador-custos-carro/) and choose EN at the top.
 
 - Payback time, plus the highest price and minimum yearly km for the switch to pay off in the time you choose.
 - Total cost of both cars over that time, including depreciation.
