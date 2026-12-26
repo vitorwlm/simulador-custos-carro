@@ -1,7 +1,7 @@
 // ================= ESCOLHA DO CARRO (dados europeus da EEA) =================
 // Dados oficiais dos carros novos registados na UE, publicados pela Agência Europeia do Ambiente
 // (licença CC BY 4.0). Estão guardados no projeto, em dados/carros/ (um ficheiro por marca),
-// por isso o site não faz pedidos a mais ninguém.
+// por isso o site não faz pedidos a mais ninguém. Os nomes e as versões foram limpos com ferramentas/limpar-carros.js.
 
 import { t, lingua } from "./idiomas.js";
 import { calcular } from "./resultado.js";
@@ -9,7 +9,10 @@ import { preencher, atualizarUnidades } from "./carros.js";
 import { lerValores, aplicarValores } from "./estado.js";
 
 const PASTA = "dados/carros/";
-const NOMES_COMBUSTIVEL = { gasoline: "Gasolina", diesel: "Gasóleo", hybrid: "Híbrido plug-in", electric: "Elétrico" };
+const NOMES_COMBUSTIVEL = { gasoline: "Gasolina", hev: "Híbrido (sem ficha)", diesel: "Gasóleo", hybrid: "Híbrido plug-in", electric: "Elétrico" };
+
+// 208 antes de 2008, A6 antes de A6 Avant
+const porNome = (a, b) => a.localeCompare(b, "pt", { numeric: true });
 
 async function ler(ficheiro) {
   try {
@@ -64,7 +67,7 @@ function ligar(carro, marcas) {
     const lido = await ler(marca.value);
     if (pedido !== ultimoPedido) return false;
     dados = lido;
-    preencher(modelo, lido ? Object.keys(lido.modelos) : [], "Escolhe o modelo", lido);
+    preencher(modelo, lido ? Object.keys(lido.modelos).sort(porNome) : [], "Escolhe o modelo", lido);
     return lido !== null;
   }
   marca.addEventListener("change", escolheuMarca);
@@ -131,6 +134,14 @@ function ligar(carro, marcas) {
   // Para guardar e partilhar (estado.js). A versão vai como "hybrid-3000-210" e não pela
   // posição na lista, que pode mudar quando os dados forem atualizados.
   const codigo = v => v.slice(0, 3).join("-");
+
+  // Os híbridos sem ficha já estiveram nos dados como gasolina ou plug-in
+  function procurarVersao(guardada) {
+    const lista = versoes();
+    const i = lista.findIndex(v => codigo(v) === guardada);
+    return i >= 0 ? i : lista.findIndex(v => codigo(v) === guardada.replace(/^(gasoline|hybrid)-/, "hev-"));
+  }
+
   return {
     ler: function () {
       const v = versoes()[versao.value];
@@ -138,14 +149,20 @@ function ligar(carro, marcas) {
     },
     // Repõe um carro guardado, até onde os dados o permitirem
     repor: async function (escolha) {
-      if (!escolher(marca, escolha.marca) || !await escolheuMarca()) return;
+      if (!escolha.marca) return;
+      // Nomes que mudaram na limpeza dos dados: { "audi.json": { "Audia6": ["audi.json", "A6"] } }
+      const pedido = ultimoPedido;
+      const antigos = await ler("nomes-antigos.json");
+      if (pedido !== ultimoPedido) return;
+      const [ficheiro, nome] = antigos?.[escolha.marca]?.[escolha.modelo] || [escolha.marca, escolha.modelo];
+      if (!escolher(marca, ficheiro) || !await escolheuMarca()) return;
       // Escolher a versão muda o consumo e o tipo de energia: no fim voltam os valores que lá estavam
       const valores = lerValores();
-      if (escolher(modelo, escolha.modelo)) {
+      if (escolher(modelo, nome)) {
         escolheuModelo();
         if (escolher(ano, escolha.ano)) {
           escolheuAno();
-          const i = versoes().findIndex(v => codigo(v) === escolha.versao);
+          const i = procurarVersao(escolha.versao || "");
           if (i >= 0) {
             versao.value = String(i);
             escolheuVersao();

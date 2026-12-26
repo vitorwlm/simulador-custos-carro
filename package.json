@@ -5,7 +5,8 @@
   "description": "Simulador que compara os custos anuais do teu carro com um carro novo e mostra em quantos anos a troca se paga.",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "limpar-carros": "node ferramentas/limpar-carros.js"
   },
   "engines": {
     "node": ">=22.9"
