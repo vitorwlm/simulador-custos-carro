@@ -25,8 +25,8 @@ const INGLES = {
     "Official EU consumption (WLTP test) for {carro}. Change it if you know the real value.",
   "Consumo oficial na UE (teste NEDC, antigo, que costuma ficar abaixo do real) para {carro}. Ajusta se souberes o valor real.":
     "Official EU consumption (older NEDC test, usually below real-world use) for {carro}. Change it if you know the real value.",
-  "Atenção: o valor oficial na UE (teste {teste}) para {carro} só conta o combustível e supõe a bateria carregada muitas vezes. A eletricidade não está incluída, por isso o custo real será maior. Escreve o teu consumo real.":
-    "Note: the official EU value ({teste} test) for {carro} only counts fuel and assumes the battery is charged often. Electricity isn't included, so the real cost will be higher. Enter your real consumption.",
+  "Consumo de combustível oficial na UE (teste {teste}) para {carro}, com a bateria carregada muitas vezes. A eletricidade é uma estimativa. Ajusta os dois ao teu uso.":
+    "Official EU fuel consumption ({teste} test) for {carro}, with the battery charged often. The electricity is an estimate. Adjust both to your use.",
   "Escolhe a versão": "Choose the version",
   "Escolhe o ano primeiro": "Choose the year first",
   "Dados dos veículos: Agência Europeia do Ambiente (EEA), monitorização das emissões de CO2 dos carros novos registados na UE, 2010 a 2025, licença CC BY 4.0. O consumo é a média oficial dos carros registados de cada versão. As marcas pertencem aos seus donos; este site não tem ligação a nenhuma marca.":
@@ -37,7 +37,10 @@ const INGLES = {
   "Energia": "Energy",
   "Consumo": "Consumption",
   "Preço do combustível": "Fuel price",
-  "Preço da eletricidade": "Electricity price",
+  "Preço em casa": "Price at home",
+  "Carregado em casa": "Charged at home",
+  "Preço fora de casa": "Price away from home",
+  "Combustível e eletricidade": "Fuel and electricity",
   "Eletricidade": "Electricity",
   "Custos fixos por ano": "Fixed costs per year",
   "Seguro": "Insurance",
@@ -59,7 +62,7 @@ const INGLES = {
   "Sem resultados": "No results",
   "Gasolina": "Petrol",
   "Gasóleo": "Diesel",
-  "Híbrido": "Hybrid",
+  "Híbrido (sem ficha)": "Hybrid (no plug)",
 
   // Apoio à compra
   "Apoio à compra": "Purchase support",
@@ -145,8 +148,13 @@ const INGLES = {
   "Ver detalhes": "See details",
   "Os valores são estimativas para orientação e não são aconselhamento financeiro. As regras dos apoios do Estado podem mudar: confirma sempre no Fundo Ambiental.":
     "Values are estimates for guidance only and are not financial advice. State support rules may change: always check with the Fundo Ambiental.",
-  "Privacidade: este site não usa cookies nem recolhe dados pessoais. A língua escolhida fica guardada só no teu browser.":
-    "Privacy: this site uses no cookies and collects no personal data. Your language choice is stored only in your browser.",
+  "Privacidade: este site não usa cookies nem recolhe dados pessoais. A língua e os valores que escreves ficam guardados só no teu browser. Se copiares o link da simulação, os valores vão nesse link.":
+    "Privacy: this site uses no cookies and collects no personal data. Your language and the values you enter are stored only in your browser. If you copy the simulation link, the values are included in that link.",
+  "Copiar link da simulação": "Copy simulation link",
+  "Repor valores iniciais": "Reset to starting values",
+  "Link da simulação": "Simulation link",
+  "Link copiado.": "Link copied.",
+  "Não foi possível copiar. Copia o link à mão:": "Couldn't copy. Copy the link by hand:",
   "© 2026 vitorwlm. Todos os direitos reservados. Feito em Portugal 🇵🇹": "© 2026 vitorwlm. All rights reserved. Made in Portugal 🇵🇹",
   "Tipo de energia": "Energy type",
   "Compara os custos anuais do teu carro com um carro novo e descobre em quantos anos a troca se paga.":
@@ -156,7 +164,12 @@ const INGLES = {
 // Do inglês de volta ao português (para trocar de EN para PT)
 const PORTUGUES = Object.fromEntries(Object.entries(INGLES).map(([pt, en]) => [en, pt]));
 
-export let lingua = localStorage.getItem("lingua") === "en" ? "en" : "pt";
+export let lingua = "pt";
+try {
+  if (localStorage.getItem("lingua") === "en") lingua = "en";
+} catch (erro) {
+  // Browser sem armazenamento: fica em português
+}
 
 // Formato dos números e moeda de cada língua
 export function local() {
@@ -201,7 +214,11 @@ function traduzirPagina() {
 // Botões PT / EN
 function mudarLingua(nova) {
   lingua = nova;
-  localStorage.setItem("lingua", nova);
+  try {
+    localStorage.setItem("lingua", nova);
+  } catch (erro) {
+    // Sem armazenamento, a língua só muda nesta visita
+  }
   traduzirPagina();
   document.dispatchEvent(new Event("mudou-lingua"));
 }

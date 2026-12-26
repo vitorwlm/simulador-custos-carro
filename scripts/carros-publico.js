@@ -6,6 +6,7 @@
 import { t, lingua } from "./idiomas.js";
 import { calcular } from "./resultado.js";
 import { preencher, atualizarUnidades } from "./carros.js";
+import { lerValores, aplicarValores } from "./estado.js";
 
 const PASTA = "dados/carros/";
 const NOMES_COMBUSTIVEL = { gasoline: "Gasolina", diesel: "Gasóleo", hybrid: "Híbrido plug-in", electric: "Elétrico" };
@@ -48,7 +49,8 @@ function ligar(carro, marcas) {
     return dados && modelo.value && ano.value ? dados.modelos[modelo.value][ano.value] : [];
   }
 
-  marca.addEventListener("change", async function () {
+  // Marca → modelos. Devolve true se o ficheiro foi lido e a escolha não mudou entretanto.
+  async function escolheuMarca() {
     const pedido = ++ultimoPedido;
     dica.textContent = "";
     dados = null;
@@ -56,23 +58,26 @@ function ligar(carro, marcas) {
     preencher(versao, [], "Escolhe o ano primeiro");
     if (!marca.value) {
       preencher(modelo, [], "Escolhe a marca primeiro");
-      return;
+      return false;
     }
     preencher(modelo, [], "A carregar…");
     const lido = await ler(marca.value);
-    if (pedido !== ultimoPedido) return;
+    if (pedido !== ultimoPedido) return false;
     dados = lido;
     preencher(modelo, lido ? Object.keys(lido.modelos) : [], "Escolhe o modelo", lido);
-  });
+    return lido !== null;
+  }
+  marca.addEventListener("change", escolheuMarca);
 
-  modelo.addEventListener("change", function () {
+  function escolheuModelo() {
     dica.textContent = "";
     preencher(versao, [], "Escolhe o ano primeiro");
     const anos = modelo.value ? Object.keys(dados.modelos[modelo.value]).sort((a, b) => b - a) : [];
     preencher(ano, anos, modelo.value ? "Escolhe o ano" : "Escolhe o modelo primeiro");
-  });
+  }
+  modelo.addEventListener("change", escolheuModelo);
 
-  ano.addEventListener("change", function () {
+  function escolheuAno() {
     dica.textContent = "";
     const lista = versoes();
     preencher(versao, lista.map((_, i) => String(i)), ano.value ? "Escolhe a versão" : "Escolhe o ano primeiro",
@@ -81,7 +86,8 @@ function ligar(carro, marcas) {
       versao.value = "0";
       escolheuVersao();
     }
-  });
+  }
+  ano.addEventListener("change", escolheuAno);
 
   // Versão escolhida → tipo de energia e consumo oficial
   function escolheuVersao() {
@@ -95,9 +101,9 @@ function ligar(carro, marcas) {
     const repete = modelo.value.toLowerCase().startsWith(dados.marca.toLowerCase());
     const nome = (repete ? "" : dados.marca + " ") + modelo.value + " " + ano.value;
     dica.refazer = function () {
-      // Nos híbridos plug-in o valor oficial não conta a eletricidade: avisa em vez de o dar como certo
+      // Nos híbridos plug-in o valor oficial só conta o combustível
       dica.textContent = t(combustivel === "hybrid"
-        ? "Atenção: o valor oficial na UE (teste {teste}) para {carro} só conta o combustível e supõe a bateria carregada muitas vezes. A eletricidade não está incluída, por isso o custo real será maior. Escreve o teu consumo real."
+        ? "Consumo de combustível oficial na UE (teste {teste}) para {carro}, com a bateria carregada muitas vezes. A eletricidade é uma estimativa. Ajusta os dois ao teu uso."
         : teste === "NEDC"
         ? "Consumo oficial na UE (teste NEDC, antigo, que costuma ficar abaixo do real) para {carro}. Ajusta se souberes o valor real."
         : "Consumo oficial na UE (teste WLTP) para {carro}. Ajusta se souberes o valor real.", { carro: nome, teste: teste });
@@ -114,9 +120,46 @@ function ligar(carro, marcas) {
       if (o.value) o.text = rotuloVersao(lista[o.value]);
     });
   });
+
+  // Escolhe uma opção, se existir na lista
+  function escolher(select, valor) {
+    const existe = Boolean(valor) && [...select.options].some(o => o.value === valor);
+    if (existe) select.value = valor;
+    return existe;
+  }
+
+  // Para guardar e partilhar (estado.js). A versão vai como "hybrid-3000-210" e não pela
+  // posição na lista, que pode mudar quando os dados forem atualizados.
+  const codigo = v => v.slice(0, 3).join("-");
+  return {
+    ler: function () {
+      const v = versoes()[versao.value];
+      return { marca: marca.value, modelo: modelo.value, ano: ano.value, versao: v ? codigo(v) : "" };
+    },
+    // Repõe um carro guardado, até onde os dados o permitirem
+    repor: async function (escolha) {
+      if (!escolher(marca, escolha.marca) || !await escolheuMarca()) return;
+      // Escolher a versão muda o consumo e o tipo de energia: no fim voltam os valores que lá estavam
+      const valores = lerValores();
+      if (escolher(modelo, escolha.modelo)) {
+        escolheuModelo();
+        if (escolher(ano, escolha.ano)) {
+          escolheuAno();
+          const i = versoes().findIndex(v => codigo(v) === escolha.versao);
+          if (i >= 0) {
+            versao.value = String(i);
+            escolheuVersao();
+          }
+        }
+      }
+      atualizarUnidades(carro, valores["energia-" + carro]);
+      aplicarValores(valores);
+      calcular();
+    },
+  };
 }
 
 export async function iniciarCarrosPublico() {
   const marcas = await ler("marcas.json");
-  ["atual", "novo"].forEach(carro => ligar(carro, marcas));
+  return { atual: ligar("atual", marcas), novo: ligar("novo", marcas) };
 }

@@ -84,7 +84,7 @@
           <p class="grupo__titulo" id="titulo-energia-atual">Combustível</p>
           <div class="grelha grelha--energia" id="escolha-energia-atual">
             <label class="largo">Tipo de energia
-              <select id="energia-atual"><option value="gasoline" selected>Gasolina</option><option value="diesel">Gasóleo</option><option value="hybrid">Híbrido</option><option value="electric">Elétrico</option></select>
+              <select id="energia-atual"><option value="gasoline" selected>Gasolina</option><option value="diesel">Gasóleo</option><option value="hybrid">Híbrido plug-in</option><option value="hev">Híbrido (sem ficha)</option><option value="electric">Elétrico</option></select>
             </label>
           </div>
           <div class="grelha">
@@ -93,6 +93,21 @@
             </label>
             <label><span id="rotulo-preco-atual">Preço do combustível</span>
               <span class="campo"><input type="number" id="preco-energia-atual" value="1.70" step="0.01" min="0"><span class="unidade" id="unidade-preco-atual">€/L</span></span>
+            </label>
+          </div>
+          <!-- Eletricidade: elétricos e híbridos plug-in (mostrada pelo carros.js) -->
+          <div class="grelha grelha--eletricidade" id="eletricidade-atual" hidden>
+            <label hidden>Eletricidade
+              <span class="campo"><input type="number" id="eletricidade-consumo-atual" value="15" step="0.1" min="0"><span class="unidade">kWh/100 km</span></span>
+            </label>
+            <label hidden>Preço em casa
+              <span class="campo"><input type="number" id="preco-casa-atual" value="0.20" step="0.01" min="0"><span class="unidade">€/kWh</span></span>
+            </label>
+            <label>Carregado em casa
+              <span class="campo"><input type="number" id="casa-pct-atual" value="100" step="5" min="0" max="100"><span class="unidade">%</span></span>
+            </label>
+            <label>Preço fora de casa
+              <span class="campo"><input type="number" id="preco-fora-atual" value="0.50" step="0.01" min="0"><span class="unidade">€/kWh</span></span>
             </label>
           </div>
           <p class="dica" id="dica-consumo-atual" aria-live="polite"></p>
@@ -152,15 +167,30 @@
           <p class="grupo__titulo" id="titulo-energia-novo">Eletricidade</p>
           <div class="grelha grelha--energia" id="escolha-energia-novo">
             <label class="largo">Tipo de energia
-              <select id="energia-novo"><option value="gasoline">Gasolina</option><option value="diesel">Gasóleo</option><option value="hybrid">Híbrido</option><option value="electric" selected>Elétrico</option></select>
+              <select id="energia-novo"><option value="gasoline">Gasolina</option><option value="diesel">Gasóleo</option><option value="hybrid">Híbrido plug-in</option><option value="hev">Híbrido (sem ficha)</option><option value="electric" selected>Elétrico</option></select>
             </label>
           </div>
           <div class="grelha">
             <label>Consumo
               <span class="campo"><input type="number" id="consumo-novo" value="16" step="0.1" min="0"><span class="unidade" id="unidade-consumo-novo">kWh/100 km</span></span>
             </label>
-            <label><span id="rotulo-preco-novo">Preço da eletricidade</span>
+            <label><span id="rotulo-preco-novo">Preço em casa</span>
               <span class="campo"><input type="number" id="preco-energia-novo" value="0.20" step="0.01" min="0"><span class="unidade" id="unidade-preco-novo">€/kWh</span></span>
+            </label>
+          </div>
+          <!-- Eletricidade: elétricos e híbridos plug-in (mostrada pelo carros.js) -->
+          <div class="grelha grelha--eletricidade" id="eletricidade-novo">
+            <label hidden>Eletricidade
+              <span class="campo"><input type="number" id="eletricidade-consumo-novo" value="15" step="0.1" min="0"><span class="unidade">kWh/100 km</span></span>
+            </label>
+            <label hidden>Preço em casa
+              <span class="campo"><input type="number" id="preco-casa-novo" value="0.20" step="0.01" min="0"><span class="unidade">€/kWh</span></span>
+            </label>
+            <label>Carregado em casa
+              <span class="campo"><input type="number" id="casa-pct-novo" value="100" step="5" min="0" max="100"><span class="unidade">%</span></span>
+            </label>
+            <label>Preço fora de casa
+              <span class="campo"><input type="number" id="preco-fora-novo" value="0.50" step="0.01" min="0"><span class="unidade">€/kWh</span></span>
             </label>
           </div>
           <p class="dica" id="dica-consumo-novo" aria-live="polite"></p>
@@ -232,7 +262,15 @@
         </div>
       </fieldset>
 
-      <p class="nota">Os valores de partida são estimativas. Ajusta-os à tua realidade.</p>
+      <div class="acoes">
+        <p class="nota">Os valores de partida são estimativas. Ajusta-os à tua realidade.</p>
+        <div class="acoes__botoes">
+          <button type="button" class="botao" id="copiar-link">Copiar link da simulação</button>
+          <button type="button" class="botao" id="repor">Repor valores iniciais</button>
+        </div>
+        <p class="dica" id="aviso-partilha" role="status"></p>
+        <input type="text" class="acoes__link" id="link-partilha" aria-label="Link da simulação" readonly hidden>
+      </div>
     </div>
 
     <!-- ================= RESULTADO (direita, preenchido pelo script.js) ================= -->
@@ -254,7 +292,7 @@
   <footer class="rodape">
     <p>Dados dos veículos: Agência Europeia do Ambiente (EEA), monitorização das emissões de CO2 dos carros novos registados na UE, 2010 a 2025, licença CC BY 4.0. O consumo é a média oficial dos carros registados de cada versão. As marcas pertencem aos seus donos; este site não tem ligação a nenhuma marca.</p>
     <p>Os valores são estimativas para orientação e não são aconselhamento financeiro. As regras dos apoios do Estado podem mudar: confirma sempre no Fundo Ambiental.</p>
-    <p>Privacidade: este site não usa cookies nem recolhe dados pessoais. A língua escolhida fica guardada só no teu browser.</p>
+    <p>Privacidade: este site não usa cookies nem recolhe dados pessoais. A língua e os valores que escreves ficam guardados só no teu browser. Se copiares o link da simulação, os valores vão nesse link.</p>
     <p>© 2026 vitorwlm. Todos os direitos reservados. Feito em Portugal 🇵🇹</p>
   </footer>
 
