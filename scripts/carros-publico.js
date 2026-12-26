@@ -100,9 +100,12 @@ function ligar(carro, marcas) {
     const repete = modelo.value.toLowerCase().startsWith(dados.marca.toLowerCase());
     const nome = (repete ? "" : dados.marca + " ") + modelo.value + " " + ano.value;
     dica.refazer = function () {
-      dica.textContent = t(teste === "NEDC"
+      // Nos híbridos plug-in o valor oficial não conta a eletricidade: avisa em vez de o dar como certo
+      dica.textContent = t(combustivel === "hybrid"
+        ? "Atenção: o valor oficial na UE (teste {teste}) para {carro} só conta o combustível e supõe a bateria carregada muitas vezes. A eletricidade não está incluída, por isso o custo real será maior. Escreve o teu consumo real."
+        : teste === "NEDC"
         ? "Consumo oficial na UE (teste NEDC, antigo, que costuma ficar abaixo do real) para {carro}. Ajusta se souberes o valor real."
-        : "Consumo oficial na UE (teste WLTP) para {carro}. Ajusta se souberes o valor real.", { carro: nome });
+        : "Consumo oficial na UE (teste WLTP) para {carro}. Ajusta se souberes o valor real.", { carro: nome, teste: teste });
     };
     dica.refazer();
     calcular();

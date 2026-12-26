@@ -25,6 +25,8 @@ const INGLES = {
     "Official EU consumption (WLTP test) for {carro}. Change it if you know the real value.",
   "Consumo oficial na UE (teste NEDC, antigo, que costuma ficar abaixo do real) para {carro}. Ajusta se souberes o valor real.":
     "Official EU consumption (older NEDC test, usually below real-world use) for {carro}. Change it if you know the real value.",
+  "Atenção: o valor oficial na UE (teste {teste}) para {carro} só conta o combustível e supõe a bateria carregada muitas vezes. A eletricidade não está incluída, por isso o custo real será maior. Escreve o teu consumo real.":
+    "Note: the official EU value ({teste} test) for {carro} only counts fuel and assumes the battery is charged often. Electricity isn't included, so the real cost will be higher. Enter your real consumption.",
   "Escolhe a versão": "Choose the version",
   "Escolhe o ano primeiro": "Choose the year first",
   "Consumo oficial EPA (EUA) para {carro}. Ajusta se souberes o valor real.":
