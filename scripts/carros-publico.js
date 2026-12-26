@@ -1,4 +1,4 @@
-// ================= CARROS NO SITE PÚBLICO (dados europeus da EEA) =================
+// ================= ESCOLHA DO CARRO (dados europeus da EEA) =================
 // Dados oficiais dos carros novos registados na UE, publicados pela Agência Europeia do Ambiente
 // (licença CC BY 4.0). Estão guardados no projeto, em dados/carros/ (um ficheiro por marca),
 // por isso o site não faz pedidos a mais ninguém.
@@ -37,11 +37,6 @@ function ligar(carro, marcas) {
   const dica = document.getElementById("dica-consumo-" + carro);
   let dados = null; // ficheiro da marca escolhida
   let ultimoPedido = 0;
-
-  // O combustível vem com a versão, por isso esta lista não é precisa
-  document.getElementById("combustivel-" + carro).closest("label").hidden = true;
-  const rotulo = versao.closest("label").firstChild;
-  rotulo.nodeValue = t("Versão");
 
   // marcas é null se o ficheiro não carregou (a lista diz "Não foi possível carregar")
   preencher(marca, (marcas || []).map(m => m.ficheiro), "Escolhe a marca", marcas, f => marcas.find(m => m.ficheiro === f).nome);
@@ -100,18 +95,20 @@ function ligar(carro, marcas) {
     const repete = modelo.value.toLowerCase().startsWith(dados.marca.toLowerCase());
     const nome = (repete ? "" : dados.marca + " ") + modelo.value + " " + ano.value;
     dica.refazer = function () {
-      dica.textContent = t(teste === "NEDC"
+      // Nos híbridos plug-in o valor oficial não conta a eletricidade: avisa em vez de o dar como certo
+      dica.textContent = t(combustivel === "hybrid"
+        ? "Atenção: o valor oficial na UE (teste {teste}) para {carro} só conta o combustível e supõe a bateria carregada muitas vezes. A eletricidade não está incluída, por isso o custo real será maior. Escreve o teu consumo real."
+        : teste === "NEDC"
         ? "Consumo oficial na UE (teste NEDC, antigo, que costuma ficar abaixo do real) para {carro}. Ajusta se souberes o valor real."
-        : "Consumo oficial na UE (teste WLTP) para {carro}. Ajusta se souberes o valor real.", { carro: nome });
+        : "Consumo oficial na UE (teste WLTP) para {carro}. Ajusta se souberes o valor real.", { carro: nome, teste: teste });
     };
     dica.refazer();
     calcular();
   }
   versao.addEventListener("change", escolheuVersao);
 
-  // Quando a língua muda: refaz o rótulo e os nomes das versões
+  // Quando a língua muda: refaz os nomes das versões
   document.addEventListener("mudou-lingua", function () {
-    rotulo.nodeValue = t("Versão");
     const lista = versoes();
     versao.querySelectorAll("option").forEach(function (o) {
       if (o.value) o.text = rotuloVersao(lista[o.value]);

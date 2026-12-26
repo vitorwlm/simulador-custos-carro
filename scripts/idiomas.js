@@ -25,16 +25,15 @@ const INGLES = {
     "Official EU consumption (WLTP test) for {carro}. Change it if you know the real value.",
   "Consumo oficial na UE (teste NEDC, antigo, que costuma ficar abaixo do real) para {carro}. Ajusta se souberes o valor real.":
     "Official EU consumption (older NEDC test, usually below real-world use) for {carro}. Change it if you know the real value.",
+  "Atenção: o valor oficial na UE (teste {teste}) para {carro} só conta o combustível e supõe a bateria carregada muitas vezes. A eletricidade não está incluída, por isso o custo real será maior. Escreve o teu consumo real.":
+    "Note: the official EU value ({teste} test) for {carro} only counts fuel and assumes the battery is charged often. Electricity isn't included, so the real cost will be higher. Enter your real consumption.",
   "Escolhe a versão": "Choose the version",
   "Escolhe o ano primeiro": "Choose the year first",
-  "Consumo oficial EPA (EUA) para {carro}. Ajusta se souberes o valor real.":
-    "Official EPA (US) consumption for {carro}. Change it if you know the real value.",
   "Dados dos veículos: Agência Europeia do Ambiente (EEA), monitorização das emissões de CO2 dos carros novos registados na UE, 2010 a 2025, licença CC BY 4.0. O consumo é a média oficial dos carros registados de cada versão. As marcas pertencem aos seus donos; este site não tem ligação a nenhuma marca.":
     "Vehicle data: European Environment Agency (EEA), monitoring of CO2 emissions from new cars registered in the EU, 2010 to 2025, CC BY 4.0 licence. Consumption is the official average of the registered cars of each version. Brands belong to their owners; this site has no link to any brand.",
   "Marca": "Make",
   "Ano": "Year",
   "Combustível": "Fuel",
-  "Motor": "Engine",
   "Energia": "Energy",
   "Consumo": "Consumption",
   "Preço do combustível": "Fuel price",
@@ -54,25 +53,13 @@ const INGLES = {
   "Escolhe a marca": "Choose the make",
   "Escolhe o modelo": "Choose the model",
   "Escolhe o ano": "Choose the year",
-  "Escolhe o combustível": "Choose the fuel",
   "Escolhe a marca primeiro": "Choose the make first",
   "Escolhe o modelo primeiro": "Choose the model first",
-  "Escolhe o combustível primeiro": "Choose the fuel first",
-  "Todos os motores": "All engines",
-  "Sem versões na API": "No versions in the API",
   "Não foi possível carregar": "Couldn't load",
   "Sem resultados": "No results",
   "Gasolina": "Petrol",
   "Gasóleo": "Diesel",
   "Híbrido": "Hybrid",
-
-  // Consumo estimado
-  "A estimar o consumo…": "Estimating consumption…",
-  "Escolhe o motor para estimar o consumo.": "Choose the engine to estimate consumption.",
-  "Não há dados para estimar o consumo deste modelo. Escreve o valor que conheces.":
-    "There's no data to estimate this model's consumption. Enter the value you know.",
-  "Estimativa para {carro}. Ajusta se souberes o valor real.": "Estimate for {carro}. Change it if you know the real value.",
-  " de {ano}": " from {ano}",
 
   // Apoio à compra
   "Apoio à compra": "Purchase support",
@@ -156,7 +143,6 @@ const INGLES = {
   "Os valores de partida são estimativas. Ajusta-os à tua realidade.":
     "The starting values are estimates. Adjust them to your situation.",
   "Ver detalhes": "See details",
-  "Dados dos veículos: API Ninjas.": "Vehicle data: API Ninjas.",
   "Os valores são estimativas para orientação e não são aconselhamento financeiro. As regras dos apoios do Estado podem mudar: confirma sempre no Fundo Ambiental.":
     "Values are estimates for guidance only and are not financial advice. State support rules may change: always check with the Fundo Ambiental.",
   "Privacidade: este site não usa cookies nem recolhe dados pessoais. A língua escolhida fica guardada só no teu browser.":

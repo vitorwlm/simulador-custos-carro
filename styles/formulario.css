@@ -133,7 +133,7 @@ input[type="range"]:focus-visible {
   font-weight: 600;
 }
 
-/* Escolha manual do tipo de energia (site público, sem a API) */
+/* Escolha manual do tipo de energia */
 .grelha--energia {
   margin-bottom: 12px;
 }
