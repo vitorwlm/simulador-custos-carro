@@ -3,8 +3,9 @@
 
 import { t } from "./idiomas.js";
 import { calcular } from "./resultado.js";
-import { iniciarCarros } from "./carros.js";
+import { iniciarCarros, atualizarUnidades } from "./carros.js";
 import { iniciarCarrosPublico } from "./carros-publico.js";
+import { estadoInicial, aplicarValores, escolhaDoCarro, ligarEstado } from "./estado.js";
 
 // ================= SLIDER DOS KM =================
 
@@ -59,7 +60,25 @@ new ResizeObserver(ajustarPainel).observe(painel);
 window.addEventListener("resize", ajustarPainel);
 document.addEventListener("input", ajustarPainel); // corre depois do calcular()
 
+// Valores do link ou guardados: primeiro os números, para aparecerem logo
+const estado = estadoInicial();
+if (estado) {
+  aplicarValores(estado);
+  // Muda as unidades conforme o tipo de energia (e volta a pôr os valores, que isso pode mudar)
+  ["atual", "novo"].forEach(carro => atualizarUnidades(carro, document.getElementById("energia-" + carro).value));
+  aplicarValores(estado);
+  kmSlider.value = kmAno.value;
+  pintarSlider();
+}
+
 calcular();
 ajustarPainel();
 iniciarCarros();
-iniciarCarrosPublico();
+
+// Depois os carros, que precisam dos ficheiros das marcas
+iniciarCarrosPublico().then(function (carros) {
+  ligarEstado(carros, function (texto) {
+    document.getElementById("aviso-partilha").textContent = t(texto);
+  });
+  if (estado) ["atual", "novo"].forEach(carro => carros[carro].repor(escolhaDoCarro(estado, carro)));
+});

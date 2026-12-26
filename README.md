@@ -13,7 +13,9 @@ Simulador que compara o que gastas por ano com o teu carro e com um carro novo, 
 - Inclui os apoios à compra de carros elétricos em Portugal (Fundo Ambiental e o apoio anunciado para famílias com tarifa social).
 - Calcula a prestação, os juros e o gasto por mês se pagares a crédito.
 - Gráfico interativo do custo acumulado ao longo dos anos.
+- Conta a eletricidade dos híbridos plug-in e o preço de carregar em casa e fora.
 - O resultado atualiza enquanto escreves.
+- Guarda os valores no browser e cria um link para partilhar a simulação.
 - Português e inglês.
 
 ## Correr no teu computador
@@ -43,6 +45,7 @@ scripts/            JavaScript em módulos
   resultado.js      conclusão, mostrador e tabelas
   grafico.js        gráfico (Chart.js)
   carros.js         listas e unidades da escolha do carro
+  estado.js         guardar os valores e criar o link de partilha
   carros-publico.js marca, modelo, ano e versão (dados da EEA)
   vendor/           Chart.js
 dados/carros/       um ficheiro por marca com os dados da EEA
@@ -55,7 +58,7 @@ server.js           servidor para correr no computador
 
 - Os valores são estimativas para orientação e não são aconselhamento financeiro.
 - As regras dos apoios do Estado podem mudar. Confirma sempre no Fundo Ambiental.
-- O site não usa cookies, não recolhe dados pessoais e não faz pedidos a outros sites.
+- O site não usa cookies, não recolhe dados pessoais e não faz pedidos a outros sites. Os valores ficam guardados só no browser; se copiares o link da simulação, vão nesse link (depois do `#`, que não é enviado ao servidor).
 - As marcas e modelos pertencem aos seus donos. Este projeto não tem ligação a nenhuma marca.
 
 ## Créditos de terceiros

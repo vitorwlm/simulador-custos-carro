@@ -4,10 +4,29 @@
 import { num, euros } from "./formatar.js";
 import { t } from "./idiomas.js";
 
+// Preço médio da eletricidade: parte carregada em casa, o resto fora (campo vazio = tudo em casa)
+function precoEletricidade(carro, precoCasa) {
+  const campo = document.getElementById("casa-pct-" + carro);
+  const casa = campo.value === "" ? 1 : Math.min(100, num(campo.id)) / 100;
+  return precoCasa * casa + num("preco-fora-" + carro) * (1 - casa);
+}
+
+// Custo por 100 km. Um híbrido plug-in gasta combustível e eletricidade.
+function custo100(carro) {
+  const energia = document.getElementById("energia-" + carro).value;
+  const consumo = num("consumo-" + carro);
+  const preco = num("preco-energia-" + carro);
+  if (energia === "electric") return consumo * precoEletricidade(carro, preco);
+  if (energia === "hybrid") {
+    return consumo * preco + num("eletricidade-consumo-" + carro) * precoEletricidade(carro, num("preco-casa-" + carro));
+  }
+  return consumo * preco;
+}
+
 // Custos anuais de um carro ("atual" ou "novo"), linha a linha
 export function custos(carro, km) {
   const linhas = {
-    "Energia": km / 100 * num("consumo-" + carro) * num("preco-energia-" + carro),
+    "Energia": km / 100 * custo100(carro),
     "Seguro": num("seguro-" + carro),
     "IUC": num("iuc-" + carro),
     "Manutenção": num("manutencao-" + carro),
