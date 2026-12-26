@@ -2,20 +2,22 @@
 // Junta tudo: conclusão, mostrador, crédito, tabela e gráfico.
 
 import { num, euros, decimal, eurosRedondos } from "./formatar.js";
-import { custos, credito, apoioCompra } from "./calculo.js";
+import { local, t } from "./idiomas.js";
+import { custos, custo100, anosComparar, lerCompra, notaCredito, notaApoio } from "./calculo.js";
+import { investir, jurosAte, precoMaximo, kmMinimos, perdaValor } from "./contas.js";
 import { desenharGrafico } from "./grafico.js";
-import { t } from "./idiomas.js";
 
 export function calcular() {
   const km = num("km-ano");
   const atual = custos("atual", km);
   const novo = custos("novo", km);
   const poupanca = atual.total - novo.total;
-  const apoio = apoioCompra();
-  const emFalta = num("preco-compra-novo") - apoio - num("valor-venda-atual");
-  const cred = credito(emFalta);
+  const prazo = anosComparar();
+  const compra = lerCompra();
   // Com crédito, os juros também fazem parte do que a troca tem de pagar
-  const investimento = emFalta + (cred ? cred.juros : 0);
+  const { apoio, cred, total: investimento } = investir(compra);
+  notaApoio(compra);
+  notaCredito(compra, cred);
 
   // Conclusão
   let veredito;
@@ -54,9 +56,11 @@ export function calcular() {
       <h3 class="veredito__titulo">${veredito.titulo}</h3>
       <p class="veredito__texto">${veredito.texto}</p>
     </div>
+    ${limites(compra, atual, novo, km, investimento, anos, prazo)}
     ${mensal(atual, novo, cred)}
     ${cred ? blocoCredito(cred, poupanca) : ""}
-    ${tabela(atual, novo)}`;
+    ${tabela(atual, novo)}
+    ${custoTotal(compra, atual, novo, apoio, cred, prazo)}`;
 
   desenharGrafico(atual, novo, investimento, anos);
 
@@ -83,6 +87,71 @@ function blocoCredito(cred, poupanca) {
       <div class="credito__item"><span>${t("Juros no total")}</span><strong>${euros(cred.juros)}</strong><small>${t("sobre {v}", { v: euros(cred.financiado) })}</small></div>
       <p class="credito__nota">${t("Enquanto pagas o crédito, os custos do carro baixam {c} por mês e pagas {p} de prestação: {efeito}.", { c: euros(Math.max(0, poupanca) / 12), p: euros(cred.prestacao), efeito: efeito })}</p>
     </div>`;
+}
+
+// O que teria de mudar (preço ou km) para a troca se pagar no prazo escolhido
+function limites(compra, atual, novo, km, investimento, anos, prazo) {
+  const poupanca = atual.total - novo.total;
+  const poupa100 = custo100("atual") - custo100("novo");
+  const poupaFixo = poupanca - km / 100 * poupa100;
+  const preco = precoMaximo(compra, poupanca, prazo);
+  const kmAno = kmMinimos(poupa100, poupaFixo, investimento, prazo);
+  const jaPaga = anos !== null && anos <= prazo;
+
+  const linha = (nome, valor, nota) => `
+      <div class="credito__item"><span>${t(nome)}</span><strong>${valor}</strong><small>${t(nota)}</small></div>`;
+  return `
+    <div class="credito limites">
+      <h3 class="limites__titulo">${t(prazo === 1 ? "Para a troca se pagar em 1 ano" : "Para a troca se pagar em {n} anos", { n: prazo })}</h3>
+      ${linha("Preço máximo", preco === null ? "–" : eurosRedondos(preco),
+        preco === null ? "com estes custos por ano, nenhum preço chega" : "com os km que fazes")}
+      ${linha("Mínimo de km por ano", kmAno === null ? "–" : kmAno.toLocaleString(local()) + " km",
+        kmAno === null ? "fazer mais km não ajuda: o carro novo não gasta menos por km" : "com o preço que indicaste")}
+      ${jaPaga ? `<p class="credito__nota">${t("Já se paga nesse prazo. Estes valores são a margem que tens.")}</p>` : ""}
+    </div>`;
+}
+
+// Tudo o que cada carro custa no prazo escolhido, contando o que perde de valor
+function custoTotal(compra, atual, novo, apoio, cred, prazo) {
+  const linhas = {
+    "Custos de uso": [atual.total * prazo, novo.total * prazo],
+    "Desvalorização": [perdaValor(compra.venda, num("desvalorizacao-atual"), prazo), perdaValor(compra.preco, num("desvalorizacao-novo"), prazo)],
+  };
+  if (cred) linhas["Juros pagos"] = [0, jurosAte(cred, prazo)];
+  if (apoio) linhas["Apoio à compra"] = [0, -apoio];
+  const [totalAtual, totalNovo] = [0, 1].map(i => Object.values(linhas).reduce((soma, valores) => soma + valores[i], 0));
+
+  const valor = v => v ? (v < 0 ? "−" : "") + eurosRedondos(Math.abs(v)) : "–";
+  const diferenca = Math.round(totalAtual - totalNovo);
+  const frase = diferenca > 0 ? "Trocar sai {v} mais barato do que ficar com o carro atual."
+    : diferenca < 0 ? "Trocar sai {v} mais caro do que ficar com o carro atual."
+    : "Trocar ou ficar com o carro atual custa o mesmo.";
+  return `
+    <table class="comparar comparar--mensal">
+      <caption>${t(prazo === 1 ? "Custo total em 1 ano" : "Custo total em {n} anos", { n: prazo })}</caption>
+      <thead>
+        <tr>
+          <th scope="col"><span class="so-leitor">${t("Custo")}</span></th>
+          <th scope="col" class="col-atual">${t("Atual")}</th>
+          <th scope="col" class="col-novo">${t("Novo")}</th>
+        </tr>
+      </thead>
+      <tbody>${Object.keys(linhas).map(nome => `
+        <tr>
+          <th scope="row">${t(nome)}</th>
+          <td>${valor(linhas[nome][0])}</td>
+          <td>${valor(linhas[nome][1])}</td>
+        </tr>`).join("")}
+      </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row">${t("Total")}</th>
+          <td class="col-atual">${eurosRedondos(totalAtual)}</td>
+          <td class="col-novo">${eurosRedondos(totalNovo)}</td>
+        </tr>
+      </tfoot>
+    </table>
+    <p class="dica"><strong>${t(frase, { v: eurosRedondos(Math.abs(diferenca)) })}</strong> ${t("Aqui conta o valor que os carros ainda têm no fim. O tempo até a troca se pagar, em cima, não conta com a venda do carro novo.")}</p>`;
 }
 
 // Mostrador semicircular, de 0 a 20 anos (como os do tablier)

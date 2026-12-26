@@ -7,6 +7,9 @@ import { t, lingua } from "./idiomas.js";
 import { calcular } from "./resultado.js";
 import { preencher, atualizarUnidades } from "./carros.js";
 import { lerValores, aplicarValores } from "./estado.js";
+import { iuc, ANO_TABELAS } from "./iuc.js";
+import { consumoReal } from "./consumo-real.js";
+import { decimal, euros, num } from "./formatar.js";
 
 const PASTA = "dados/carros/";
 const NOMES_COMBUSTIVEL = { gasoline: "Gasolina", hev: "Híbrido (sem ficha)", diesel: "Gasóleo", hybrid: "Híbrido plug-in", electric: "Elétrico" };
@@ -39,6 +42,8 @@ function ligar(carro, marcas) {
   const ano = document.getElementById("ano-" + carro);
   const versao = document.getElementById("motor-" + carro);
   const dica = document.getElementById("dica-consumo-" + carro);
+  const botaoReal = document.getElementById("consumo-real-" + carro);
+  const dicaIuc = document.getElementById("dica-iuc-" + carro);
   let dados = null; // ficheiro da marca escolhida
   let ultimoPedido = 0;
 
@@ -92,26 +97,56 @@ function ligar(carro, marcas) {
   }
   ano.addEventListener("change", escolheuAno);
 
-  // Versão escolhida → tipo de energia e consumo oficial
+  // Botão do consumo real e nota do IUC. Seguem o que está nos campos, porque a pessoa pode mudá-los.
+  function atualizarExtras() {
+    const v = versoes()[versao.value];
+    const real = v && document.getElementById("energia-" + carro).value === v[0] ? consumoReal(v, ano.value) : null;
+    const usaReal = num("consumo-" + carro) === real;
+    botaoReal.hidden = real === null;
+    if (real !== null) {
+      botaoReal.textContent = t(usaReal ? "Voltar ao consumo oficial: {n} L/100 km" : "Usar estimativa real: {n} L/100 km", { n: decimal(usaReal ? v[3] : real) });
+    }
+
+    const estimado = v && v[0] !== "electric" && num("iuc-" + carro) === iuc(v, ano.value);
+    dicaIuc.textContent = estimado
+      ? t("IUC estimado: {v} (tabelas de {n}). O CO2 é calculado pelo consumo; confirma o valor do teu carro no Portal das Finanças.", { v: euros(num("iuc-" + carro)), n: ANO_TABELAS })
+      : "";
+  }
+  ["input", "change", "mudou-lingua"].forEach(nome => document.addEventListener(nome, atualizarExtras));
+
+  botaoReal.addEventListener("click", function () {
+    const v = versoes()[versao.value];
+    const real = consumoReal(v, ano.value);
+    const campo = document.getElementById("consumo-" + carro);
+    campo.value = Number(campo.value) === real ? v[3] : real;
+    campo.dispatchEvent(new Event("input", { bubbles: true })); // recalcula, guarda e muda o botão
+  });
+
+  // Versão escolhida → tipo de energia, consumo oficial e IUC
   function escolheuVersao() {
     const v = versoes()[versao.value];
     if (!v) return;
     const [combustivel, , , consumo, teste] = v;
     atualizarUnidades(carro, combustivel);
     document.getElementById("consumo-" + carro).value = consumo;
+    document.getElementById("iuc-" + carro).value = iuc(v, ano.value);
 
     // "Mazda" + "Mazda2" → "Mazda2" (sem repetir a marca)
     const repete = modelo.value.toLowerCase().startsWith(dados.marca.toLowerCase());
     const nome = (repete ? "" : dados.marca + " ") + modelo.value + " " + ano.value;
     dica.refazer = function () {
+      const aviso = combustivel === "hybrid" ? "Na estrada, os plug-in gastam em média 3,5 vezes o consumo oficial, porque são pouco carregados."
+        : combustivel === "electric" ? "No inverno e em autoestrada gasta mais."
+        : "";
       // Nos híbridos plug-in o valor oficial só conta o combustível
       dica.textContent = t(combustivel === "hybrid"
         ? "Consumo de combustível oficial na UE (teste {teste}) para {carro}, com a bateria carregada muitas vezes. A eletricidade é uma estimativa. Ajusta os dois ao teu uso."
         : teste === "NEDC"
         ? "Consumo oficial na UE (teste NEDC, antigo, que costuma ficar abaixo do real) para {carro}. Ajusta se souberes o valor real."
-        : "Consumo oficial na UE (teste WLTP) para {carro}. Ajusta se souberes o valor real.", { carro: nome, teste: teste });
+        : "Consumo oficial na UE (teste WLTP) para {carro}. Ajusta se souberes o valor real.", { carro: nome, teste: teste }) + (aviso ? " " + t(aviso) : "");
     };
     dica.refazer();
+    atualizarExtras();
     calcular();
   }
   versao.addEventListener("change", escolheuVersao);
@@ -171,6 +206,7 @@ function ligar(carro, marcas) {
       }
       atualizarUnidades(carro, valores["energia-" + carro]);
       aplicarValores(valores);
+      atualizarExtras();
       calcular();
     },
   };

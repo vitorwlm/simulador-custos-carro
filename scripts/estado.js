@@ -10,7 +10,7 @@ const ESCOLHAS = ["marca", "modelo", "ano", "versao"]; // carro escolhido (ver c
 
 // Campos com valores, sem as listas de marca/modelo/ano/versão
 function campos() {
-  return [...document.querySelectorAll("#km-ano, .carro .campo input, .carro select")]
+  return [...document.querySelectorAll("#km-ano, #anos-comparar, .carro .campo input, .carro select")]
     .filter(campo => !campo.closest(".grelha--escolhas"));
 }
 
