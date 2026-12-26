@@ -61,7 +61,7 @@
           <span class="carro__tipo" id="tipo-atual" data-energia="combustao">Combustão</span>
         </legend>
 
-        <!-- Dados da API Ninjas -->
+        <!-- Dados da EEA (dados/carros/) -->
         <div class="grupo" id="grupo-modelo-atual">
           <p class="grupo__titulo">Modelo <span>opcional, preenche o consumo</span></p>
           <div class="grelha grelha--escolhas">
@@ -74,18 +74,15 @@
             <label>Ano
               <select id="ano-atual" disabled><option value="">Escolhe o modelo primeiro</option></select>
             </label>
-            <label>Combustível
-              <select id="combustivel-atual" disabled><option value="">Escolhe o modelo primeiro</option></select>
-            </label>
-            <label class="largo">Motor
-              <select id="motor-atual" disabled><option value="">Escolhe o combustível primeiro</option></select>
+            <label class="largo">Versão
+              <select id="motor-atual" disabled><option value="">Escolhe o ano primeiro</option></select>
             </label>
           </div>
         </div>
 
         <div class="grupo">
           <p class="grupo__titulo" id="titulo-energia-atual">Combustível</p>
-          <div class="grelha grelha--energia" id="escolha-energia-atual" hidden>
+          <div class="grelha grelha--energia" id="escolha-energia-atual">
             <label class="largo">Tipo de energia
               <select id="energia-atual"><option value="gasoline" selected>Gasolina</option><option value="diesel">Gasóleo</option><option value="hybrid">Híbrido</option><option value="electric">Elétrico</option></select>
             </label>
@@ -145,18 +142,15 @@
             <label>Ano
               <select id="ano-novo" disabled><option value="">Escolhe o modelo primeiro</option></select>
             </label>
-            <label>Combustível
-              <select id="combustivel-novo" disabled><option value="">Escolhe o modelo primeiro</option></select>
-            </label>
-            <label class="largo">Motor
-              <select id="motor-novo" disabled><option value="">Escolhe o combustível primeiro</option></select>
+            <label class="largo">Versão
+              <select id="motor-novo" disabled><option value="">Escolhe o ano primeiro</option></select>
             </label>
           </div>
         </div>
 
         <div class="grupo">
           <p class="grupo__titulo" id="titulo-energia-novo">Eletricidade</p>
-          <div class="grelha grelha--energia" id="escolha-energia-novo" hidden>
+          <div class="grelha grelha--energia" id="escolha-energia-novo">
             <label class="largo">Tipo de energia
               <select id="energia-novo"><option value="gasoline">Gasolina</option><option value="diesel">Gasóleo</option><option value="hybrid">Híbrido</option><option value="electric" selected>Elétrico</option></select>
             </label>
@@ -258,8 +252,7 @@
   </a>
 
   <footer class="rodape">
-    <p id="credito-api" hidden>Dados dos veículos: API Ninjas.</p>
-    <p id="credito-publico" hidden>Dados dos veículos: Agência Europeia do Ambiente (EEA), monitorização das emissões de CO2 dos carros novos registados na UE, 2010 a 2025, licença CC BY 4.0. O consumo é a média oficial dos carros registados de cada versão. As marcas pertencem aos seus donos; este site não tem ligação a nenhuma marca.</p>
+    <p>Dados dos veículos: Agência Europeia do Ambiente (EEA), monitorização das emissões de CO2 dos carros novos registados na UE, 2010 a 2025, licença CC BY 4.0. O consumo é a média oficial dos carros registados de cada versão. As marcas pertencem aos seus donos; este site não tem ligação a nenhuma marca.</p>
     <p>Os valores são estimativas para orientação e não são aconselhamento financeiro. As regras dos apoios do Estado podem mudar: confirma sempre no Fundo Ambiental.</p>
     <p>Privacidade: este site não usa cookies nem recolhe dados pessoais. A língua escolhida fica guardada só no teu browser.</p>
     <p>© 2026 vitorwlm. Todos os direitos reservados. Feito em Portugal 🇵🇹</p>
